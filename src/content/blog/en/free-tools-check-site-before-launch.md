@@ -14,9 +14,7 @@ faqs:
   - q: What should I fix first?
     a: "Anything that breaks for real users: no HTTPS redirect, broken links, a missing preview image when someone shares the link, and contact form emails going to spam. Scores like 92 vs 98 in PageSpeed can wait."
 ---
-Every time I launch a site I tell myself I'll check everything first, and every time something slips through. Usually it's small: the link preview shows up without an image when I share it on WhatsApp, or a page I renamed is still linked from the footer. When I looked at hundreds of developer portfolios for an earlier post, 44% didn't even have an `og:image`.
-
-So I made myself a list. These are 15 free tools I go through before a site goes live, grouped by what they check. None of them need an install, and most take less than a minute.
+When I'm about to launch a new project, something experimental I want people to see, or work for a client, a detail or two sometimes slips past me. So I've been collecting tools and tips for websites that have helped me a lot. Here are some of them.
 
 ## Three checks from the terminal
 
@@ -36,6 +34,8 @@ curl -sL "https://$SITE" | grep -o '<meta[^>]*og:image[^>]*>'
 ```
 
 If any of the three comes back empty, you already know where to start.
+
+Rather skip the terminal? I built [audit.wickz.dev](https://audit.wickz.dev/en/?utm_source=blog&utm_campaign=launch-check-tools) for exactly this: paste your site's address and in a few seconds you get an SEO, AI, speed and security report, free and with no sign-up.
 
 ## Speed
 

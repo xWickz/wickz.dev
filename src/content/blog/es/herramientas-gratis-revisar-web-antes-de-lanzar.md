@@ -14,9 +14,8 @@ faqs:
   - q: ¿Qué arreglo primero?
     a: "Lo que se rompe para los usuarios reales: que http no redirija a https, enlaces rotos, que no salga la imagen al compartir el enlace y que los correos del formulario lleguen a spam. Pasar de 92 a 98 en PageSpeed puede esperar."
 ---
-Cada vez que lanzo un sitio me digo que voy a revisar todo antes, y cada vez se me escapa algo. Casi siempre es una tontería: comparto el enlace por WhatsApp y la vista previa sale sin imagen, o una página que renombré sigue enlazada desde el footer. Cuando revisé cientos de portafolios de desarrolladores para un artículo anterior, el 44% ni siquiera tenía `og:image`.
 
-Así que me armé una lista. Son 15 herramientas gratis que paso antes de publicar un sitio, agrupadas por lo que revisan. Ninguna se instala, y la mayoría tarda menos de un minuto.
+Cuando voy a lanzar un nuevo proyecto o algo experimental que quiero que vea el público o cuando trabajo con clientes a veces se me pasa por encima uno que otro detalle, así que he ido recopilando herramientas o consejos que he visto para los sitios web que me han hecho una gran ayuda. Les comparto algunos de ellos.
 
 ## Tres chequeos desde la terminal
 
@@ -36,6 +35,8 @@ curl -sL "https://$SITE" | grep -o '<meta[^>]*og:image[^>]*>'
 ```
 
 Si alguno de los tres sale vacío, ya sabes por dónde empezar.
+
+¿Prefieres no usar la terminal? Hice [audit.wickz.dev](https://audit.wickz.dev/es/?utm_source=blog&utm_campaign=launch-check-tools) justo para esto: pegas la dirección de tu sitio y en unos segundos te da un informe de SEO, IA, velocidad y seguridad, gratis y sin registrarte.
 
 ## Velocidad
 
