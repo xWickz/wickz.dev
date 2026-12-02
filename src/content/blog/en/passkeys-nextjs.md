@@ -36,7 +36,7 @@ SESSION_SECRET=                 # openssl rand -hex 32
 
 ## The table
 
-One user can have several passkeys (phone, laptop, YubiKey), so they go in their own table:
+One user can have several passkeys (phone, laptop, YubiKey), so they go in their own table. A second table keeps each challenge until it's used:
 
 ```prisma
 model Passkey {
@@ -48,19 +48,28 @@ model Passkey {
   transports String[]
   createdAt  DateTime @default(now())
 }
+
+model Challenge {
+  id        String   @id // the challenge itself
+  expiresAt DateTime
+}
 ```
 
 ## Login: the two routes
 
-The options route creates a random challenge and keeps it in a cookie for 5 minutes:
+The options route creates a random challenge, saves it in the database and also puts it in a cookie so the browser sends it back:
 
 ```ts
 // app/api/auth/passkey/login-options/route.ts
 import { NextResponse } from "next/server";
 import { generateAuthenticationOptions } from "@simplewebauthn/server";
+import { prisma } from "@/lib/prisma";
 
 export async function POST() {
   const options = await generateAuthenticationOptions({ rpID: process.env.RP_ID! });
+  await prisma.challenge.create({
+    data: { id: options.challenge, expiresAt: new Date(Date.now() + 5 * 60 * 1000) },
+  });
   const res = NextResponse.json(options);
   res.cookies.set("auth_challenge", options.challenge, {
     httpOnly: true, secure: true, sameSite: "lax", maxAge: 300,
@@ -68,6 +77,8 @@ export async function POST() {
   return res;
 }
 ```
+
+**Why the database and not just the cookie?** The browser can set any cookie it wants. With only a cookie, someone who captured one login request can send it again with the cookie set to the challenge inside it, and it verifies every time: synced passkeys always send counter 0, so the counter check doesn't catch it. Deleting the challenge when it's used makes every login work only once. (Thanks to the reader who reported this on dev.to; the first version of this post had the bug.)
 
 The verify route finds the passkey by its ID, checks the signature and opens the session:
 
@@ -81,7 +92,11 @@ import { createSessionValue } from "@/lib/session";
 export async function POST(req: NextRequest) {
   const body = await req.json();
   const expectedChallenge = req.cookies.get("auth_challenge")?.value;
-  if (!expectedChallenge) return NextResponse.json({ error: "Expired" }, { status: 400 });
+  // deleteMany is atomic: if two requests arrive with the same challenge, only one gets count 1
+  const { count } = await prisma.challenge.deleteMany({
+    where: { id: expectedChallenge ?? "", expiresAt: { gt: new Date() } },
+  });
+  if (count !== 1) return NextResponse.json({ error: "Expired" }, { status: 400 });
 
   const passkey = await prisma.passkey.findUnique({ where: { id: body.id } });
   if (!passkey) return NextResponse.json({ error: "Unknown passkey" }, { status: 404 });

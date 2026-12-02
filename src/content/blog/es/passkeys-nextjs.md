@@ -36,7 +36,7 @@ SESSION_SECRET=                 # openssl rand -hex 32
 
 ## La tabla
 
-Un usuario puede tener varias passkeys (celular, laptop, YubiKey), así que van en su propia tabla:
+Un usuario puede tener varias passkeys (celular, laptop, YubiKey), así que van en su propia tabla. Una segunda tabla guarda cada reto hasta que se usa:
 
 ```prisma
 model Passkey {
@@ -48,19 +48,28 @@ model Passkey {
   transports String[]
   createdAt  DateTime @default(now())
 }
+
+model Challenge {
+  id        String   @id // el reto en sí
+  expiresAt DateTime
+}
 ```
 
 ## Login: las dos rutas
 
-La ruta de opciones crea un reto aleatorio y lo guarda en una cookie por 5 minutos:
+La ruta de opciones crea un reto aleatorio, lo guarda en la base de datos y también en una cookie para que el navegador lo devuelva:
 
 ```ts
 // app/api/auth/passkey/login-options/route.ts
 import { NextResponse } from "next/server";
 import { generateAuthenticationOptions } from "@simplewebauthn/server";
+import { prisma } from "@/lib/prisma";
 
 export async function POST() {
   const options = await generateAuthenticationOptions({ rpID: process.env.RP_ID! });
+  await prisma.challenge.create({
+    data: { id: options.challenge, expiresAt: new Date(Date.now() + 5 * 60 * 1000) },
+  });
   const res = NextResponse.json(options);
   res.cookies.set("auth_challenge", options.challenge, {
     httpOnly: true, secure: true, sameSite: "lax", maxAge: 300,
@@ -68,6 +77,8 @@ export async function POST() {
   return res;
 }
 ```
+
+**¿Por qué en la base de datos y no solo en la cookie?** El navegador puede poner la cookie que quiera. Con solo la cookie, alguien que capturó una petición de login puede reenviarla con la cookie igual al reto que trae dentro, y se verifica siempre: las passkeys sincronizadas mandan counter 0, así que el counter no lo detecta. Borrar el reto al usarlo hace que cada login sirva una sola vez. (Gracias al lector que lo reportó en dev.to; la primera versión de este post tenía el fallo.)
 
 La ruta de verificación busca la passkey por su ID, revisa la firma y abre la sesión:
 
@@ -81,7 +92,11 @@ import { createSessionValue } from "@/lib/session";
 export async function POST(req: NextRequest) {
   const body = await req.json();
   const expectedChallenge = req.cookies.get("auth_challenge")?.value;
-  if (!expectedChallenge) return NextResponse.json({ error: "Expired" }, { status: 400 });
+  // deleteMany es atómico: si llegan dos peticiones con el mismo reto, solo una obtiene count 1
+  const { count } = await prisma.challenge.deleteMany({
+    where: { id: expectedChallenge ?? "", expiresAt: { gt: new Date() } },
+  });
+  if (count !== 1) return NextResponse.json({ error: "Expired" }, { status: 400 });
 
   const passkey = await prisma.passkey.findUnique({ where: { id: body.id } });
   if (!passkey) return NextResponse.json({ error: "Unknown passkey" }, { status: 404 });
