@@ -18,7 +18,7 @@ const c = getTranslations(lang, "contact-me");
 <section class="z-10 mt-12 relative flex w-full flex-col" id="home">
   <div class="flex flex-col">
     <p
-      class="mb-3 w-fit self-center sm:self-start rounded-md border border-zinc-200 dark:border-zinc-800 px-2 py-0.5 text-xs font-medium tracking-tight text-zinc-600 dark:text-zinc-400"
+      class="mb-3 w-fit rounded-md border border-zinc-200 dark:border-zinc-800 px-2 py-0.5 text-xs font-medium tracking-tight text-zinc-600 dark:text-zinc-400"
     >
       {t("available")}
     </p>
@@ -50,9 +50,9 @@ const c = getTranslations(lang, "contact-me");
     />
 
     <div
-      class="mt-4 flex items-center justify-center sm:items-start sm:justify-start"
+      class="mt-4 flex"
     >
-      <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2">
+      <div class="flex flex-wrap items-center gap-2">
         <Button variant="positive" href={whatsapp(c("waText"))} target="_blank" rel="noopener">
           {c("waCta")}
         </Button>
