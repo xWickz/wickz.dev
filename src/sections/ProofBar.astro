@@ -17,19 +17,19 @@ const casePage = findPage(await getPages(), project.id, lang);
 
 <section
   aria-label={project.title}
-  class="flex flex-col gap-3 rounded-xl border border-zinc-200 dark:border-zinc-800 px-5 py-4 sm:flex-row sm:items-center sm:gap-8 text-left"
+  class="grid gap-6 border-y border-zinc-200 dark:border-zinc-800 py-8 sm:grid-cols-3 sm:items-end text-left"
 >
   {
     project.stats?.map((stat) => (
-      <p class="flex items-baseline gap-2">
-        <span class="text-2xl font-bold tracking-tight text-electric">{stat.value}</span>
-        <span class="text-sm text-zinc-600 dark:text-zinc-400">
+      <p class="flex flex-col gap-2">
+        <span class="text-6xl sm:text-7xl font-bold leading-none tracking-tighter text-electric">{stat.value}</span>
+        <span class="font-mono text-xs uppercase tracking-wider text-zinc-600 dark:text-zinc-400">
           {q(`${project.id}.stats.${stat.key}`)}
         </span>
       </p>
     ))
   }
-  <p class="text-sm font-semibold text-zinc-800 dark:text-zinc-200 sm:ml-auto">
+  <p class="text-sm font-semibold text-zinc-800 dark:text-zinc-200 sm:text-right">
     {project.title}
     {
       casePage && (
