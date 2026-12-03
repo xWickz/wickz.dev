@@ -218,3 +218,9 @@ p::selection {
     transparent 15px 
   );
 }
+@media (prefers-reduced-motion: reduce) {
+  .blink_me,
+  .hover_blink:hover .blink_effect {
+    animation: none;
+  }
+}
