@@ -66,7 +66,7 @@ const crumbs = [
     ...(data.faqs.length ? [faqSchema(data.faqs)] : []),
   ]}
 >
-  <article class="flex w-full max-w-[100rem] flex-col gap-10 mx-auto mt-8 z-10">
+  <article class="flex w-full max-w-3xl flex-col gap-10 mx-auto mt-8 z-10">
     <header class="flex flex-col gap-4 max-w-3xl">
       <Breadcrumbs label={t("breadcrumb")} items={crumbs} />
       <h1

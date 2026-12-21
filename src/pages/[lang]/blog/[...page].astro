@@ -72,11 +72,11 @@ const pageSuffix = page.currentPage > 1 ? ` (${c.page} ${page.currentPage})` : "
   noindex={page.total === 0}
   jsonLd={[breadcrumbSchema(crumbs)]}
 >
-  <div class="flex w-full max-w-[100rem] flex-col gap-8 mx-auto mt-8 z-10">
+  <div class="flex w-full max-w-3xl flex-col gap-8 mx-auto mt-8 z-10">
     <header class="flex flex-col gap-4">
       <Breadcrumbs label={t("breadcrumb")} items={crumbs} />
       <h1
-        class="text-4xl sm:text-6xl font-bold tracking-tight text-black dark:text-zinc-200"
+        class="text-3xl sm:text-4xl font-bold tracking-tight text-black dark:text-zinc-200"
       >
         {c.h1}
       </h1>
