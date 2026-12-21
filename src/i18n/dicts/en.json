@@ -31,23 +31,23 @@
   "PersonalProjects_Data": {
     "gd-search": {
       "title": "GD Search",
-      "description": "What do you think of the game Geometry Dash? Check out the most popular level in this game."
+      "description": "Level search for Geometry Dash, with the most popular ones up front."
     },
     "google-translator-ai": {
       "title": "Google Translator with AI",
-      "description": "Taking things further! Using the AI-powered Google Translate API, I created this."
+      "description": "Web translator that uses the Google Translate API."
     },
     "javascript-projects": {
       "title": "JavaScript Projects",
-      "description": "A collection of over +10 projects that I made to practice JavaScript."
+      "description": "More than 10 small projects for practicing JavaScript."
     },
     "mini-forum-game": {
       "title": "Mini Forum for a Game",
-      "description": "A small forum for the game Last War. Specifically for alliances!"
+      "description": "Small forum for alliances in the game Last War."
     },
     "bcv-rate-shortcut": {
       "title": "BCV Rate Shortcut",
-      "description": "An iOS shortcut to check the current exchange rate from the BCV (Central Bank of Venezuela)."
+      "description": "iOS shortcut that checks the current rate from the Central Bank of Venezuela."
     },
     "case-shell": {
       "title": "Case-Shell",
@@ -59,7 +59,7 @@
     },
     "notidev": {
       "title": "NotiDev",
-      "description": "A platform to share daily news automatized with n8n"
+      "description": "Daily news published automatically with n8n."
     },
     "site-audit": {
       "title": "Website Audit",
