@@ -1,68 +1,37 @@
 ---
-// src/components/Hero.astro
 import { Button } from "@/components/ui/button";
-
-import { whatsapp } from "@/lib/constants";
+import { socialMedia } from "@/config/social-media";
 import { getTranslations } from "@/i18n/utils";
+import { whatsapp } from "@/lib/constants";
 
 interface Props {
   lang?: string;
 }
 
 const { lang = "es" } = Astro.props;
-
 const t = getTranslations(lang, "Hero");
 const c = getTranslations(lang, "contact-me");
 ---
 
-<section class="z-10 mt-12 relative flex w-full flex-col" id="home">
-  <div class="flex flex-col">
-    <p
-      class="mb-3 w-fit rounded-md border border-zinc-200 dark:border-zinc-800 px-2 py-0.5 font-mono text-[11px] uppercase tracking-wider text-zinc-600 dark:text-zinc-400"
-    >
-      {t("available")}
+<section class="flex flex-col gap-5 pt-6 sm:pt-10" id="home">
+  <div class="hatch hover_blink flex flex-wrap items-baseline justify-between gap-x-4 py-1.5">
+    <p class="blink_effect text-lg font-semibold tracking-tight text-zinc-900 dark:text-zinc-100">
+      Santiago <span class="text-electric">Griman</span>
     </p>
-    <h1 class="flex flex-col">
-      <span class="relative inline-block">
-        <span
-          class="absolute inset-0 -z-10 opacity-10 bg-[repeating-linear-gradient(-45deg,#d4d4d8_0px,#d4d4d8_2px,transparent_1px,transparent_10px)]"
-          aria-hidden="true"
-        >
-        </span>
-        <span
-          class="block pl-1 max-w-xl text-4xl sm:text-7xl font-bold tracking-tight text-black dark:text-zinc-200 hover_blink select-none"
-        >
-          <span class="blink_effect">
-            Santiago <span class="text-electric">Griman</span>
-          </span>
-        </span>
-      </span>
-      <span
-        class="pl-1 mt-1 text-sm sm:text-base font-medium tracking-tight text-zinc-600 dark:text-zinc-400"
-      >
-        wickz · {t("role")}
-      </span>
-    </h1>
-
-    <p
-      class="max-w-2xl text-base sm:text-lg text-zinc-600 dark:text-zinc-400 font-normal tracking-tight mt-2 [&_strong]:dark:text-zinc-200"
-      set:html={t("longDesc")}
-    />
-
-    <div
-      class="mt-4 flex"
-    >
-      <div class="flex flex-wrap items-center gap-2">
-        <Button variant="positive" href={whatsapp(c("waText"))} target="_blank" rel="noopener">
-          {c("waCta")}
-        </Button>
-        <Button
-          variant="outline"
-          href={`https://audit.wickz.dev/${lang}/?utm_source=wickz.dev&utm_medium=hero&utm_campaign=audit-tool`}
-        >
-          {t("CTAAudit")}
-        </Button>
-      </div>
-    </div>
+    <p class="font-mono text-xs text-zinc-600 dark:text-zinc-400">{t("available")}</p>
+  </div>
+  <h1 class="text-4xl sm:text-5xl font-semibold leading-[1.08] tracking-tighter text-balance text-zinc-900 dark:text-zinc-100">
+    {t("headline")} <a href={`/${lang}/blog/`} class="text-electric hover:underline decoration-2 underline-offset-4">{t("headlineAccent")}</a>
+  </h1>
+  <p class="max-w-2xl text-zinc-600 dark:text-zinc-400">{t("bio")}</p>
+  <div class="flex flex-wrap items-center gap-x-2.5 gap-y-3 sm:gap-x-4">
+    <Button href={whatsapp(c("waText"))} target="_blank" rel="noopener">{c("waCta")}</Button>
+    {
+      socialMedia.map(({ label, href, Icon }) => (
+        <a href={href} aria-label={label} target="_blank" rel="noopener noreferrer" class="transition-opacity hover:opacity-60">
+          <Icon class="size-5 text-black dark:text-white" />
+        </a>
+      ))
+    }
   </div>
 </section>

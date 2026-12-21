@@ -228,3 +228,12 @@ p::selection {
     animation: none;
   }
 }
+
+/* Líneas diagonales de fondo de los títulos */
+.hatch {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    color-mix(in oklab, var(--foreground) 11%, transparent) 0 1px,
+    transparent 1px 9px
+  );
+}

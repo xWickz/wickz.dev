@@ -1,8 +1,6 @@
 ---
 import { Separator } from "@/components/ui/Separator";
-import CvDownload from "@/components/ui/cv-download.astro";
 import { getTranslations } from "@/i18n/utils";
-import { NAV_LINKS } from "@/lib/constants";
 import { entryLang, getPages, pagePath } from "@/lib/routes";
 
 interface Props {
@@ -10,13 +8,12 @@ interface Props {
 }
 
 const { lang = "es" } = Astro.props;
-const t = getTranslations(lang, "links");
 const p = getTranslations(lang, "Page");
 
 const pages = (await getPages()).filter((e) => entryLang(e) === lang);
 const groups = [
-  { title: p("services"), links: pages.filter((e) => e.collection === "services") },
-  { title: p("cases"), links: pages.filter((e) => e.collection === "cases") },
+  { id: "services", title: p("services"), links: pages.filter((e) => e.collection === "services") },
+  { id: "cases", title: p("cases"), links: pages.filter((e) => e.collection === "cases") },
 ];
 
 const socialLinks = [
@@ -26,16 +23,16 @@ const socialLinks = [
 ] as const;
 ---
 
-<div class="px-5 w-full max-w-[100rem]">
+<div class="px-5 w-full max-w-[50.5rem]">
   <Separator />
 </div>
 <nav
   aria-label={getTranslations(lang, "Trust")("more")}
-  class="grid w-full max-w-[100rem] gap-6 px-4 pt-10 text-sm sm:grid-cols-3 sm:px-5"
+  class="grid w-full max-w-[50.5rem] gap-6 px-4 pt-10 text-sm sm:grid-cols-3 sm:px-5"
 >
   {
-    groups.map(({ title, links }) => (
-      <div>
+    groups.map(({ id, title, links }) => (
+      <div id={id}>
         <p class="font-semibold text-zinc-800 dark:text-zinc-200">{title}</p>
         <ul class="mt-2 flex flex-col gap-1.5">
           {links.map((e) => (
@@ -74,12 +71,11 @@ const socialLinks = [
   </div>
 </nav>
 <footer
-  class="relative z-4 flex w-full max-w-[100rem] items-end justify-between px-4 pb-3 pt-12 mt-12 sm:px-5 border-zinc-200 dark:border-zinc-700"
+  class="relative z-4 flex w-full max-w-[50.5rem] items-end justify-between px-4 pb-4 pt-8 sm:px-5 border-zinc-200 dark:border-zinc-700"
 >
   <div
     class="flex items-center gap-3 text-zinc-600 dark:text-zinc-200 font-semibold text-sm"
   >
-    <CvDownload lang={lang} />
     {
       socialLinks.map(({ label, href }) => (
         <a
@@ -93,19 +89,4 @@ const socialLinks = [
       ))
     }
   </div>
-  <nav
-    aria-label="Navegación secundaria"
-    class="font-bold text-zinc-600 dark:text-zinc-200 flex flex-col tracking-tight text-2xl"
-  >
-    {
-      Object.entries(NAV_LINKS).map(([name, href]) => (
-        <a
-          href={`/${lang}/${href}`}
-          class="hover:underline hover:dark:text-zinc-100 hover:text-zinc-500"
-        >
-          {t(name)}
-        </a>
-      ))
-    }
-  </nav>
 </footer>

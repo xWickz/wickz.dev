@@ -1,0 +1,41 @@
+---
+import { ArrowRight } from "lucide-react";
+import SectionTitle from "@/components/ui/section-title.astro";
+import { getTranslations } from "@/i18n/utils";
+import { blogPath, getPosts } from "@/lib/routes";
+
+interface Props {
+  lang?: string;
+}
+
+const { lang = "es" } = Astro.props;
+const t = getTranslations(lang, "Page");
+const posts = (await getPosts(lang)).slice(0, 3);
+const fmt = new Intl.DateTimeFormat(lang, { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+---
+
+<section class="flex flex-col gap-2 scroll-mt-6" id="blog">
+  <SectionTitle n="03">{t("blog")}</SectionTitle>
+  <ul class="divide-y divide-zinc-200 dark:divide-zinc-800">
+    {
+      posts.map((post) => (
+        <li>
+          <a href={blogPath(post)} class="group flex flex-col gap-1 py-3.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
+            <div>
+              <h3 class="font-medium text-zinc-900 dark:text-zinc-100 group-hover:underline underline-offset-4">
+              {post.data.h1}
+            </h3>
+              <p class="text-sm text-zinc-600 dark:text-zinc-400">{post.data.description}</p>
+            </div>
+            <time datetime={post.data.published.toISOString()} class="shrink-0 font-mono text-xs text-zinc-600 dark:text-zinc-400">
+              {fmt.format(post.data.published)}
+            </time>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+  <a href={`/${lang}/blog/`} class="inline-flex w-fit items-center gap-1 text-sm text-zinc-600 dark:text-zinc-400 hover:underline underline-offset-4">
+    {t("allPosts")} <ArrowRight className="size-3.5" aria-hidden="true" />
+  </a>
+</section>

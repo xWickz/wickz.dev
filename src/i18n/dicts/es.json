@@ -12,18 +12,21 @@
     "thisIs": "Este es",
     "shortDesc": "Construyo aplicaciones web rápidas y escalables para startups y empresas.",
     "longDesc": "Hago <strong>catálogos web</strong>, <strong>menús digitales con QR</strong> y <strong>landing pages</strong> para negocios. También <strong>audito</strong> tu sitio actual.",
-    "CTAAudit": "Audita tu web gratis",
     "available": "Disponible para nuevos proyectos",
-    "role": "Desarrollador web freelance, en remoto"
+    "role": "Desarrollador web freelance, en remoto",
+    "headline": "Creo sitios web, construyo mis propias herramientas y",
+    "headlineAccent": "cuento lo que aprendo.",
+    "bio": "Soy desarrollador full-stack freelance. Vivo en Venezuela y trabajo en remoto, en español o inglés."
   },
   "PersonalProjects": {
-    "featured": "Proyectos Destacados",
+    "featured": "Destacados",
     "title": "Proyectos Personales",
     "subtitle": "Proyectos",
     "CTARepo": "Ver en GitHub",
     "CTADemo": "Ver demo",
     "CTANoDemo": "Demo no disponible",
-    "new": "¡NUEVO!"
+    "new": "¡NUEVO!",
+    "more": "Más proyectos"
   },
   "PersonalProjects_Data": {
     "gd-search": {
@@ -71,7 +74,7 @@
   },
   "Projects_Data": {
     "good-life-insurance": {
-      "time": "Ene. 2025 - Actualmente",
+      "time": "Cliente desde ene. 2025",
       "description": "Good Life Insurance es una pequeña empresa que ofrece servicios de seguros.",
       "problem": "La empresa no contaba con una presencia fuerte en línea, llevando a <strong>pérdida de clientes</strong> potenciales, y un proceso de registro <strong>lento y manual</strong> además de no <strong>facilitar la información</strong> sobre los servicios que ofrecen.",
       "solution": "Tras trabajo conjunto, se logró desarrollar una página web profesional, cubriendo los problemas existentes y potenciando la marca con una fuerte presencia en línea.",
@@ -79,7 +82,8 @@
       "stats": {
         "clients": "más clientes tras exponerse en redes",
         "growth": "de crecimiento de la empresa"
-      }
+      },
+      "summary": "Sitio web profesional y registro automatizado para una empresa de seguros que inscribía a sus clientes a mano."
     }
   },
   "Services": {
@@ -141,10 +145,9 @@
     "mailBody": "Hola Santiago,\n\n- Mi negocio / proyecto:\n- Qué necesito:\n- Mi WhatsApp (opcional, te lo pido si seguimos por ahí):\n\n¡Gracias!"
   },
   "links": {
-    "home": "Inicio",
-    "services": "Servicios",
-    "projects": "Experiencia",
-    "lab": "Proyectos"
+    "projects": "Proyectos",
+    "experience": "Experiencia",
+    "blog": "Blog"
   },
   "Page": {
     "home": "Inicio",
@@ -163,7 +166,8 @@
     "updated": "Actualizado",
     "published": "Publicado",
     "minRead": "min de lectura",
-    "by": "Por"
+    "by": "Por",
+    "allPosts": "Todos los artículos"
   },
   "Trust": {
     "title": "Cómo trabajo",
@@ -174,5 +178,14 @@
     "processTitle": "Proceso de trabajo",
     "faqTitle": "Preguntas frecuentes",
     "more": "Más páginas"
+  },
+  "HomeProjects": {
+    "title": "Proyectos",
+    "all": "Ver todos los proyectos",
+    "open": "Abrir",
+    "code": "Código",
+    "case-shell": "Resuelve incidentes técnicos dentro de un sistema virtual: exploras archivos, usas la terminal y cierras el caso. 4.º lugar en una hackatón.",
+    "collections-dev": "Proyectos, recursos e información sobre desarrollo web y programación, reunidos en un solo sitio.",
+    "site-audit": "Analiza cualquier URL en segundos: SEO, seguridad, velocidad y visibilidad en IA, con el arreglo de cada problema."
   }
 }

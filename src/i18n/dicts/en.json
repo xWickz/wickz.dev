@@ -12,18 +12,21 @@
     "thisIs": "This is",
     "shortDesc": "I build fast, scalable web apps for startups and businesses.",
     "longDesc": "I build <strong>web catalogs</strong>, <strong>QR digital menus</strong> and <strong>landing pages</strong> for businesses. I also <strong>audit</strong> your current site.",
-    "CTAAudit": "Audit your site for free",
     "available": "Available for new projects",
-    "role": "Freelance web developer, remote"
+    "role": "Freelance web developer, remote",
+    "headline": "I create websites, build my own tools and",
+    "headlineAccent": "share what I learn.",
+    "bio": "I'm a freelance full-stack developer. I live in Venezuela and work remotely, in English or Spanish."
   },
   "PersonalProjects": {
-    "featured": "Featured Projects",
+    "featured": "Featured",
     "title": "Personal Projects",
     "subtitle": "Projects",
     "CTARepo": "View on GitHub",
     "CTADemo": "View demo",
     "CTANoDemo": "Demo unavailable",
-    "new": "NEW!"
+    "new": "NEW!",
+    "more": "More projects"
   },
   "PersonalProjects_Data": {
     "gd-search": {
@@ -71,7 +74,7 @@
   },
   "Projects_Data": {
     "good-life-insurance": {
-      "time": "Jan. 2025 - Present",
+      "time": "Client since Jan. 2025",
       "description": "Good Life Insurance is a small company that provides insurance services.",
       "problem": "The company did not have a strong online presence, leading to <strong>the loss of potential customers</strong>, a <strong>slow and manual</strong> registration process, and a failure to <strong>provide information</strong> about the services it offers.",
       "solution": "Through a collaborative effort, we successfully developed a professional website that addressed existing issues and strengthened the brand with a strong online presence.",
@@ -79,7 +82,8 @@
       "stats": {
         "clients": "more customers after gaining exposure on social media",
         "growth": "company growth"
-      }
+      },
+      "summary": "Professional website and automated customer sign-up for an insurance company that used to register customers by hand."
     }
   },
   "Services": {
@@ -141,10 +145,9 @@
     "mailBody": "Hi Santiago,\n\n- My business / project:\n- What I need:\n- My WhatsApp (optional, if we continue there):\n\nThanks!"
   },
   "links": {
-    "home": "Home",
-    "services": "Services",
-    "projects": "Experience",
-    "lab": "Projects"
+    "projects": "Projects",
+    "experience": "Experience",
+    "blog": "Blog"
   },
   "Page": {
     "home": "Home",
@@ -163,7 +166,8 @@
     "updated": "Updated",
     "published": "Published",
     "minRead": "min read",
-    "by": "By"
+    "by": "By",
+    "allPosts": "All articles"
   },
   "Trust": {
     "title": "How I work",
@@ -174,5 +178,14 @@
     "processTitle": "Work process",
     "faqTitle": "Frequently asked questions",
     "more": "More pages"
+  },
+  "HomeProjects": {
+    "title": "Projects",
+    "all": "See all projects",
+    "open": "Open",
+    "code": "Code",
+    "case-shell": "Solve technical incidents inside a virtual system: explore files, use the terminal and close the case. 4th place at a hackathon.",
+    "collections-dev": "Projects, resources and information about web development and programming, all in one place.",
+    "site-audit": "Analyze any URL in seconds: SEO, security, speed and AI visibility, with a fix for every issue."
   }
 }

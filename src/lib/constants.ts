@@ -14,10 +14,9 @@ export const SITE = {
 } as const;
 
 export const NAV_LINKS = {
-  home: "#home",
-  services: "#services",
   projects: "#projects",
-  lab: "lab/",
+  experience: "#experience",
+  blog: "blog/",
 } as const;
 
 /** WhatsApp de negocios, formato wa.me (sin + ni 0 inicial). */

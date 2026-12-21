@@ -1,0 +1,14 @@
+---
+interface Props {
+  /** Número de la sección ("01"). */
+  n: string;
+}
+const { n } = Astro.props;
+---
+
+<div class="hatch">
+  <h2 class="hover_blink flex items-baseline gap-3 py-1 text-2xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-100">
+    <span class="font-mono text-xs font-normal tracking-normal text-electric" aria-hidden="true">{n}</span>
+    <span class="blink_effect"><slot /></span>
+  </h2>
+</div>

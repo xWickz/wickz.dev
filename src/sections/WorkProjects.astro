@@ -1,18 +1,7 @@
 ---
-// src/components/Projects.astro
-import { Projects as ProjectsList } from "@/config/projects";
-import { WorkAccordion } from "@/components/react/WorkAccordion";
-
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/Card";
-import { Separator } from "@/components/ui/Separator";
-
-// Importamos nuestra utilidad i18n
+import { ArrowRight } from "lucide-react";
+import SectionTitle from "@/components/ui/section-title.astro";
+import { Projects } from "@/config/projects";
 import { getTranslations } from "@/i18n/utils";
 import { findPage, getPages, pagePath } from "@/lib/routes";
 
@@ -21,89 +10,41 @@ interface Props {
 }
 
 const { lang = "es" } = Astro.props;
-
 const t = getTranslations(lang, "Projects");
 const q = getTranslations(lang, "Projects_Data");
 const p = getTranslations(lang, "Page");
 const pages = await getPages();
 ---
 
-<section class="flex w-full flex-col gap-6" id="projects">
-  <div class="mt-12">
-    <div class="relative block">
-      <div
-        class="absolute inset-0 -z-10 opacity-10 bg-[repeating-linear-gradient(-45deg,#d4d4d8_0px,#d4d4d8_2px,transparent_1px,transparent_10px)]"
-        aria-hidden="true"
-      >
-      </div>
-
-      <h2
-        class="pl-1 max-w-4xl text-5xl sm:text-7xl leading-none text-zinc-900 dark:text-zinc-200 font-bold tracking-tighter hover_blink select-none"
-      >
-        <span class="mr-3 align-top font-mono text-sm font-normal tracking-normal text-electric" aria-hidden="true">04</span><span class="blink_effect">{t("title")}</span>
-      </h2>
-    </div>
-  </div>
-
-  <Separator />
-
-  <div class="grid w-full gap-8 sm:grid-cols-2">
+<section class="flex flex-col gap-2 scroll-mt-6" id="experience">
+  <SectionTitle n="02">{t("title")}</SectionTitle>
+  <ul class="divide-y divide-zinc-200 dark:divide-zinc-800">
     {
-      ProjectsList.map((project) => {
-        const translations = {
-          time: q(`${project.id}.time`),
-          problem: q(`${project.id}.problem`),
-          solution: q(`${project.id}.solution`),
-          results: q(`${project.id}.results`),
-          CTAProblem: t("CTAProblem"),
-          CTASolution: t("CTASolution"),
-          CTAResults: t("CTAResults"),
-        };
-
-        const casePage = findPage(pages, project.id, lang);
-
+      Projects.map(({ id, title, stats }) => {
+        const page = findPage(pages, id, lang);
         return (
-          <Card className="max-w-lg">
-            <CardHeader>
-              <CardTitle>{project.title}</CardTitle>
-              <CardDescription>
-                <p class="font-semibold text-xs">{translations.time}</p>
-              </CardDescription>
-            </CardHeader>
-            {project.stats && (
-              <CardContent className="grid grid-cols-2 gap-3">
-                {project.stats.map((stat) => (
-                  <div class="rounded-md border border-zinc-200 dark:border-zinc-800 px-3 py-2">
-                    <p class="text-2xl font-bold tracking-tight text-electric">
-                      {stat.value}
-                    </p>
-                    <p class="text-xs text-zinc-600 dark:text-zinc-400 leading-snug">
-                      {q(`${project.id}.stats.${stat.key}`)}
-                    </p>
-                  </div>
-                ))}
-              </CardContent>
+          <li class="flex flex-col gap-3 py-4">
+            <div class="flex flex-wrap items-baseline justify-between gap-x-6">
+              <h3 class="text-lg font-semibold tracking-tight text-zinc-900 dark:text-zinc-100">{title}</h3>
+              <p class="font-mono text-xs text-zinc-600 dark:text-zinc-400">{q(`${id}.time`)}</p>
+            </div>
+            <p class="max-w-2xl text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">{q(`${id}.summary`)}</p>
+            <div class="flex flex-wrap items-baseline gap-x-8 gap-y-2 text-sm text-zinc-600 dark:text-zinc-400">
+              {stats?.map(({ value, key }) => (
+                <p>
+                  <span class="mr-1 text-lg font-semibold text-zinc-900 dark:text-zinc-100">{value}</span>
+                  {q(`${id}.stats.${key}`)}
+                </p>
+              ))}
+            </div>
+            {page && (
+              <a href={pagePath(page)} class="inline-flex w-fit items-center gap-1 text-sm font-medium text-electric hover:underline underline-offset-4">
+                {p("readCase")} <ArrowRight className="size-3.5" aria-hidden="true" />
+              </a>
             )}
-            <CardContent>
-              <WorkAccordion
-                client:visible
-                project={project}
-                translations={translations}
-              />
-            </CardContent>
-            {casePage && (
-              <CardContent>
-                <a
-                  href={pagePath(casePage)}
-                  class="text-sm font-medium text-electric hover:underline underline-offset-4"
-                >
-                  {p("readCase")} →
-                </a>
-              </CardContent>
-            )}
-          </Card>
+          </li>
         );
       })
     }
-  </div>
+  </ul>
 </section>

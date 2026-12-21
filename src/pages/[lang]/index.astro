@@ -1,17 +1,13 @@
 ---
 import Layout from "@/layouts/BaseLayout.astro";
 import Hero from "@/sections/Hero.astro";
-import ProofBar from "@/sections/ProofBar.astro";
-import Services from "@/sections/Services.astro";
-import Demos from "@/sections/Demos.astro";
+import Projects from "@/sections/Projects.astro";
 import WorkProjects from "@/sections/WorkProjects.astro";
-import Trust from "@/sections/Trust.astro";
+import LatestPosts from "@/sections/LatestPosts.astro";
 import ContactMe from "@/sections/ContactMe.astro";
-import FaqList from "@/components/ui/faq-list.astro";
-import { homeFaqs } from "@/config/home";
 import { getTranslations } from "@/i18n/utils";
 import { entryLang, getPages, pagePath } from "@/lib/routes";
-import { businessSchema, faqSchema } from "@/lib/schema";
+import { businessSchema } from "@/lib/schema";
 
 export function getStaticPaths() {
   return [{ params: { lang: "es" } }, { params: { lang: "en" } }];
@@ -19,7 +15,6 @@ export function getStaticPaths() {
 
 const { lang } = Astro.params;
 const t = getTranslations(lang, "SEO");
-const faqs = homeFaqs[lang === "en" ? "en" : "es"];
 
 // Los Service del JSON-LD apuntan a su página cuando existe
 const servicePaths = Object.fromEntries(
@@ -33,20 +28,15 @@ const servicePaths = Object.fromEntries(
   title={t("title")}
   description={t("description")}
   lang={lang}
-  jsonLd={[...businessSchema(lang, servicePaths), faqSchema([...faqs])]}
+  jsonLd={businessSchema(lang, servicePaths)}
 >
   <div
-    class="flex w-full max-w-[100rem] flex-col gap-6 text-left mx-auto z-10"
+    class="mx-auto flex w-full max-w-3xl flex-col gap-12"
   >
     <Hero lang={lang} />
-    <ProofBar lang={lang} />
-    <Services lang={lang} />
-    <Demos lang={lang} />
-    <Trust lang={lang} />
+    <Projects lang={lang} />
     <WorkProjects lang={lang} />
-    <div class="mt-12 text-left">
-      <FaqList title={getTranslations(lang, "Trust")("faqTitle")} faqs={[...faqs]} />
-    </div>
+    <LatestPosts lang={lang} />
     <ContactMe lang={lang} />
   </div>
 </Layout>

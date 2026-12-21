@@ -1,0 +1,21 @@
+---
+import { ArrowRight } from "lucide-react";
+import SectionTitle from "@/components/ui/section-title.astro";
+import FeaturedProjects from "@/sections/FeaturedProjects.astro";
+import { getTranslations } from "@/i18n/utils";
+
+interface Props {
+  lang?: string;
+}
+
+const { lang = "es" } = Astro.props;
+const t = getTranslations(lang, "HomeProjects");
+---
+
+<section class="flex flex-col gap-2 scroll-mt-6" id="projects">
+  <SectionTitle n="01">{t("title")}</SectionTitle>
+  <FeaturedProjects lang={lang} />
+  <a href={`/${lang}/lab/`} class="inline-flex w-fit items-center gap-1 text-sm text-zinc-600 dark:text-zinc-400 hover:underline underline-offset-4">
+    {t("all")} <ArrowRight className="size-3.5" aria-hidden="true" />
+  </a>
+</section>

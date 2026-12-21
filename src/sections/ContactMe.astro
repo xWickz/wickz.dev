@@ -1,7 +1,8 @@
 ---
-import { Separator } from "@/components/ui/Separator";
-import { SITE, mailto, whatsapp } from "@/lib/constants";
+import { ArrowRight } from "lucide-react";
+import SectionTitle from "@/components/ui/section-title.astro";
 import { getTranslations } from "@/i18n/utils";
+import { SITE, mailto, whatsapp } from "@/lib/constants";
 
 interface Props {
   lang?: string;
@@ -11,35 +12,25 @@ const { lang = "es" } = Astro.props;
 const t = getTranslations(lang, "contact-me");
 ---
 
-<Separator />
-<section class="flex flex-col">
-  <h2 class="font-bold text-zinc-600 dark:text-zinc-400">
-    {t("title")}
-  </h2>
-  <p
-    class="max-w-3xl text-4xl sm:text-7xl font-semibold tracking-tight text-zinc-600 dark:text-zinc-200 wrap-break-word"
-  >
+<section class="flex flex-col gap-4 scroll-mt-6" id="contact">
+  <SectionTitle n="04">{t("title")}</SectionTitle>
+  <p class="text-3xl sm:text-4xl font-medium leading-tight tracking-tight text-zinc-600 dark:text-zinc-400">
     {t("message")}
     <br />
-    <span
-      class="text-zinc-400 dark:text-zinc-50 hover_blink hover:underline hover:underline-offset-14"
+    <a
+      href={mailto(`${t("mailSubject")} [contacto]`, t("mailBody"))}
+      class="text-zinc-900 dark:text-zinc-100 hover:underline decoration-1 underline-offset-8"
     >
-      <a href={mailto(`${t("mailSubject")} [contacto]`, t("mailBody"))} class="blink_effect break-all">
-        {SITE.email}
-      </a>
-    </span>
+      {SITE.email}
+    </a>
   </p>
-  <p
-    class="mt-4 max-w-xl text-sm sm:text-base text-zinc-600 dark:text-zinc-400 tracking-tight"
-  >
-    {t("response")}
-  </p>
+  <p class="text-sm text-zinc-600 dark:text-zinc-400">{t("response")}</p>
   <a
     href={whatsapp(t("waText"))}
     target="_blank"
     rel="noopener"
-    class="mt-4 w-fit rounded-lg bg-green-600 px-4 py-2 text-sm font-semibold text-white hover:bg-green-700"
+    class="inline-flex w-fit items-center gap-1 text-sm font-medium text-zinc-900 dark:text-zinc-100 hover:underline underline-offset-4"
   >
-    {t("waCta")}
+    {t("waCta")} <ArrowRight className="size-3.5" aria-hidden="true" />
   </a>
 </section>

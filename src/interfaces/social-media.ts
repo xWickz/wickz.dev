@@ -1,7 +1,7 @@
 type SocialPlatform =
   | "GitHub"
   | "LinkedIn"
-  | "Twitter"
+  | "X"
   | "Facebook"
   | "Instagram"
   | "Gmail";
