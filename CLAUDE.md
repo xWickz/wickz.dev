@@ -47,8 +47,8 @@ Solicitud HTTP
 
 | Principio | Implementación |
 |-----------|---------------|
-| **Zero JS por defecto** | Todo es HTML/CSS estático. Solo los acordeones y toggles cargan JS. |
-| **Islas de interactividad** | `client:visible` en WorkAccordion, FeaturedProjects cards. |
+| **Zero JS por defecto** | Todo es HTML/CSS estático. Solo los toggles, el menú móvil y los videos de proyectos cargan JS. |
+| **Islas de interactividad** | Hoy ninguna: los toggles y los videos de proyectos usan `<script>` de Astro. |
 | **i18n estática** | `getStaticPaths()` genera `/es/` y `/en/` en build time. |
 | **Traducciones tipadas** | `getTranslations(lang, namespace)` selecciona el diccionario correcto. |
 | **CSS atómico** | Tailwind 4 con `@theme` y CSS variables de shadcn. |
@@ -63,7 +63,7 @@ Solicitud HTTP
 | **Astro 7** | SSG, routing, i18n nativa |
 | **React 19** | Islas interactivas (acordeones, hover effects) |
 | **Tailwind CSS 4** | Utility-first CSS con `@theme` y `oklch()` |
-| **shadcn/ui** | Primitivos de UI (Card, Button, Accordion, Separator) |
+| **shadcn/ui** | Primitivos de UI (Button, Separator) |
 | **Radix UI** | Headless UI primitives accesibles |
 | **Lucide React** | Íconos para componentes React |
 | **Biome** | Linting + formateo |

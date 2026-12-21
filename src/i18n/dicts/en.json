@@ -11,21 +11,17 @@
   "Hero": {
     "thisIs": "This is",
     "shortDesc": "I build fast, scalable web apps for startups and businesses.",
-    "longDesc": "I build <strong>web catalogs</strong>, <strong>QR digital menus</strong> and <strong>landing pages</strong> for businesses. I also <strong>audit</strong> your current site.",
     "available": "Available for new projects",
-    "role": "Freelance web developer, remote",
     "headline": "I create websites, build my own tools and",
     "headlineAccent": "share what I learn.",
     "bio": "I'm a freelance full-stack developer. I live in Venezuela and work remotely, in English or Spanish."
   },
   "PersonalProjects": {
     "featured": "Featured",
-    "title": "Personal Projects",
     "subtitle": "Projects",
     "CTARepo": "View on GitHub",
     "CTADemo": "View demo",
     "CTANoDemo": "Demo unavailable",
-    "new": "NEW!",
     "more": "More projects"
   },
   "PersonalProjects_Data": {
@@ -49,36 +45,17 @@
       "title": "BCV Rate Shortcut",
       "description": "iOS shortcut that checks the current rate from the Central Bank of Venezuela."
     },
-    "case-shell": {
-      "title": "Case-Shell",
-      "description": "Investigate technical incidents within a virtual environment, explore files, use the terminal, and solve the case as if you were inside the system. We built something so great that we came in <span class=\"text-amber-500 dark:text-amber-400 font-semibold\">🏆 4th place at the hackathon</span>"
-    },
-    "collections-dev": {
-      "title": "Collections for Developers",
-      "description": "Personal blog where I share projects, information, resources and more related to web development and programming. Do not search more, this is the place."
-    },
     "notidev": {
       "title": "NotiDev",
       "description": "Daily news published automatically with n8n."
-    },
-    "site-audit": {
-      "title": "Website Audit",
-      "description": "Analyze any URL in seconds: SEO, social cards, content, crawlability, AI visibility, security and speed, with a fix for every issue."
     }
   },
   "Projects": {
-    "title": "Experience",
-    "CTAProblem": "Problem",
-    "CTASolution": "Solution",
-    "CTAResults": "Results"
+    "title": "Experience"
   },
   "Projects_Data": {
     "good-life-insurance": {
       "time": "Client since Jan. 2025",
-      "description": "Good Life Insurance is a small company that provides insurance services.",
-      "problem": "The company did not have a strong online presence, leading to <strong>the loss of potential customers</strong>, a <strong>slow and manual</strong> registration process, and a failure to <strong>provide information</strong> about the services it offers.",
-      "solution": "Through a collaborative effort, we successfully developed a professional website that addressed existing issues and strengthened the brand with a strong online presence.",
-      "results": "- The company now has a <strong>professional website</strong>.<br></br>- The registration process is now <strong>automated</strong>.<br></br>- The company has gained <strong>+50%</strong> more customers after gaining exposure on social media.<br></br>- The company has expanded by <strong>+40%</strong> following this growth.",
       "stats": {
         "clients": "more customers after gaining exposure on social media",
         "growth": "company growth"
@@ -87,14 +64,6 @@
     }
   },
   "Services": {
-    "title": "Services",
-    "subtitle": "Have an idea or business in mind? Here are the solutions I build to help you grow.",
-    "group": {
-      "sell": "To sell",
-      "capture": "To win clients",
-      "custom": "Custom work"
-    },
-    "CTAQuote": "Get a quote",
     "quoteSubject": "Quote request",
     "quoteBody": "Hi Santiago,\n\nI am interested in your {service} service.\n\n- My business / project:\n- What I need:\n- When I need it:\n- Approximate budget:\n- My WhatsApp (optional, if we continue there):\n\nThanks!"
   },
@@ -128,12 +97,6 @@
       "description": "Smooth mobile applications for iOS and Android sharing business logic, with polished aesthetics and native-grade performance."
     }
   },
-  "Demos": {
-    "title": "Live demos",
-    "subtitle": "Open them on your phone: this is how your catalog or menu could look.",
-    "cta": "View demo",
-    "alt": "Screenshot of the demo"
-  },
   "contact-me": {
     "title": "Contact",
     "message": "Let's make something memorable.",
@@ -161,7 +124,6 @@
     "ctaTitle": "Have a project in mind?",
     "ctaText": "Tell me what you need. I usually reply within 24 hours.",
     "ctaButton": "Request a quote",
-    "seeService": "See details",
     "readCase": "Read the full case",
     "updated": "Updated",
     "published": "Published",
@@ -170,13 +132,6 @@
     "allPosts": "All articles"
   },
   "Trust": {
-    "title": "How I work",
-    "locationTitle": "Based in Venezuela, working remotely",
-    "location": "I work remotely with businesses and entrepreneurs in any country, in English or Spanish.",
-    "responseTitle": "Reply within 24 h",
-    "response": "I usually reply by email within 24 hours.",
-    "processTitle": "Work process",
-    "faqTitle": "Frequently asked questions",
     "more": "More pages"
   },
   "HomeProjects": {
