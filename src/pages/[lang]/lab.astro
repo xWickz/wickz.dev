@@ -10,11 +10,15 @@ export function getStaticPaths() {
 
 const COPY = {
   es: {
+    h1: "Proyectos",
+    lead: "Herramientas, demos y experimentos que hago aparte del trabajo con clientes. La mayoría tiene el código abierto.",
     title: "Lab: proyectos personales | wickz",
     description:
       "Proyectos personales y experimentos de Santiago Griman (wickz): herramientas, demos y código abierto.",
   },
   en: {
+    h1: "Projects",
+    lead: "Tools, demos and experiments I build outside client work. Most are open source.",
     title: "Lab: personal projects | wickz",
     description:
       "Personal projects and experiments by Santiago Griman (wickz): tools, demos and open source.",
@@ -26,8 +30,11 @@ const c = COPY[lang];
 ---
 
 <Layout title={c.title} description={c.description} lang={lang}>
-  <div class="flex w-full max-w-[100rem] flex-col gap-6 mx-auto z-10">
-    <h1 class="sr-only">{c.title}</h1>
+  <div class="mx-auto flex w-full max-w-3xl flex-col gap-12">
+    <header class="flex flex-col gap-3 pt-6 sm:pt-10">
+      <h1 class="text-4xl sm:text-5xl font-semibold tracking-tighter text-zinc-900 dark:text-zinc-100">{c.h1}</h1>
+      <p class="max-w-2xl text-zinc-600 dark:text-zinc-400">{c.lead}</p>
+    </header>
     <PersonalProjects lang={lang} />
   </div>
 </Layout>
