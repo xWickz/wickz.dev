@@ -80,3 +80,5 @@ A web catalog makes sense if:
 - You're worried about depending on a single account to sell.
 
 If two or more of those sound like you, take a look at how I build [web catalogs for shops that sell on social media](/en/services/web-catalogs/?utm_source=blog&utm_campaign=catalog-vs-instagram).
+
+And if budget is what's holding you back, here's [how much a website costs for a small business](/en/blog/how-much-does-a-website-cost/).

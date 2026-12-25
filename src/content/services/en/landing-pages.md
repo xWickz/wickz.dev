@@ -47,3 +47,5 @@ For Good Life Insurance, a small insurance company, I built a professional websi
 4. I publish it, set up tracking if you need it, and hand you the link for your campaigns.
 
 If instead of a single page you need an app with users, a database or an admin panel, see [full-stack web development](/en/services/full-stack-web-development/).
+
+If you're comparing options, here's [how much a website costs for a small business](/en/blog/how-much-does-a-website-cost/) and what makes the price go up or down.

@@ -51,3 +51,5 @@ Algunos ejemplos reales, con su código o demo disponibles:
 La mayoría de los proyectos no necesita una arquitectura complicada. Prefiero soluciones que se puedan entender y mantener: menos piezas, menos dependencias y código claro. Eso hace que los cambios futuros sean más baratos, los haga yo o cualquier otro desarrollador.
 
 Si tu proyecto es más pequeño, como presentar un producto o captar contactos, quizá te baste con una [landing page](/es/servicios/landing-pages/).
+
+Para hacerte una idea del presupuesto, mira [los precios de una página web o una app a medida](/es/blog/cuanto-cuesta-una-pagina-web/).

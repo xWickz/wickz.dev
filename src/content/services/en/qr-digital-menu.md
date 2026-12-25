@@ -55,3 +55,5 @@ The QR code only stores the menu's address. That's why it's generated once and c
 4. I publish it and hand you the link and the QR code.
 
 Selling products instead of dishes? Then a [web catalog](/en/services/web-catalogs/) is a better fit. It works the same way but is designed for shops.
+
+If you also want a website for your restaurant, here's [how much a website costs](/en/blog/how-much-does-a-website-cost/) by type.

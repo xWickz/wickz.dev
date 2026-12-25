@@ -68,3 +68,5 @@ Lo que ves en las demos es lo que puedo construir para tu negocio:
 El catálogo no sustituye tus redes. Instagram sirve para que te descubran, pero buscar un producto concreto y su precio entre cientos de publicaciones es lento. El catálogo es el enlace que pones en la bio y que mandas cuando te preguntan qué tienes disponible: el cliente lo ve todo ordenado en un solo lugar y te escribe cuando ya sabe lo que quiere.
 
 Si además tienes un restaurante o un café, lo que necesitas probablemente es un [menú digital con QR](/es/servicios/menu-digital-qr/), que funciona con la misma idea pero pensado para mesas y pedidos.
+
+¿Estás calculando el presupuesto? Mira [cuánto cuesta un catálogo web](/es/blog/cuanto-cuesta-una-pagina-web/) y qué se paga después de publicarlo.

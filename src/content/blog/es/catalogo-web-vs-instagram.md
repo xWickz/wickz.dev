@@ -80,3 +80,5 @@ Te conviene un catálogo web si:
 - Te preocupa depender de una sola cuenta para vender.
 
 Si te ves en dos o más de esos puntos, mira cómo trabajo los [catálogos web para tiendas que venden por redes](/es/servicios/catalogos-web/?utm_source=blog&utm_campaign=catalogo-web-vs-instagram).
+
+Y si lo que te frena es el presupuesto, aquí te cuento [cuánto cuesta una página web para un negocio](/es/blog/cuanto-cuesta-una-pagina-web/).

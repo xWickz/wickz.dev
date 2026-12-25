@@ -62,3 +62,5 @@ What you see in the demos is what I can build for your business:
 A catalog doesn't replace your social media. Instagram helps people discover you, but finding a specific product and its price among hundreds of posts is slow. The catalog is the link you put in your bio and send when someone asks what you have in stock: customers see everything in one place and message you once they know what they want.
 
 If you run a restaurant or café, what you probably need is a [QR digital menu](/en/services/qr-digital-menu/), which works the same way but is designed for tables and orders.
+
+Working out your budget? See [how much a web catalog costs](/en/blog/how-much-does-a-website-cost/) and what you pay after launch.

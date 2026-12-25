@@ -53,3 +53,5 @@ Para Good Life Insurance, una aseguradora pequeña, construí un sitio profesion
 4. La publico, conecto la medición si la necesitas y te entrego el enlace para tus campañas.
 
 Si en lugar de una sola página necesitas una aplicación con usuarios, base de datos o panel de administración, mira el servicio de [desarrollo web full-stack](/es/servicios/desarrollo-web-full-stack/).
+
+Si estás comparando opciones, aquí explico [cuánto cuesta una página web para tu negocio](/es/blog/cuanto-cuesta-una-pagina-web/) y qué hace que el precio suba o baje.

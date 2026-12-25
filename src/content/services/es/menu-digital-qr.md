@@ -59,3 +59,5 @@ El código QR solo guarda la dirección del menú. Por eso se genera una vez y s
 4. Lo publico y te entrego el enlace y el código QR.
 
 ¿Vendes productos y no platos? Entonces te conviene más un [catálogo web](/es/servicios/catalogos-web/), que funciona con la misma idea pero orientado a tiendas.
+
+Si además del menú quieres una web para tu local, aquí tienes [cuánto cuesta hacer una página web](/es/blog/cuanto-cuesta-una-pagina-web/) según el tipo.
