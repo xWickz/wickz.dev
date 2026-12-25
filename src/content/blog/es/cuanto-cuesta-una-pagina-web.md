@@ -20,7 +20,7 @@ faqs:
 
 Estos son mis precios de referencia. Abajo explico qué incluye cada uno y de qué depende que suba o baje.
 
-## Precios por tipo de página
+## ¿Cuánto cuesta hacer una página web para mi negocio?
 
 | Tipo de página | Precio desde | Para quién |
 |---|---|---|

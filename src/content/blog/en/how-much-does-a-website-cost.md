@@ -20,7 +20,7 @@ faqs:
 
 These are my reference prices. Below I explain what each one includes and what makes the price go up or down.
 
-## Prices by type of website
+## How much does it cost to make a website for my business?
 
 | Type of website | Starting at | Who it's for |
 |---|---|---|
