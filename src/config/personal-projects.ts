@@ -44,9 +44,9 @@ export const personalProjects: Project[] = [
 ];
 
 const covers = [
-  { id: "case-shell", title: "CaseShell", image: "/featured-projects/caseshell-banner.webp", video: "/featured-projects/caseshell-demo.mp4" },
-  { id: "collections-dev", title: "collections.dev", image: "/featured-projects/collections-banner-01.webp", video: "/featured-projects/collections-demo.mp4" },
-  { id: "site-audit", title: "Site Audit", image: "/featured-projects/site-audit.webp", video: undefined },
+  { id: "case-shell", title: "CaseShell", image: "/featured-projects/caseshell-cover.webp", video: "/featured-projects/caseshell-demo.mp4" },
+  { id: "collections-dev", title: "collections.dev", image: "/featured-projects/collections-cover.webp", video: "/featured-projects/collections-demo.mp4" },
+  { id: "site-audit", title: "Site Audit", image: "/featured-projects/site-audit-cover.webp", video: undefined },
 ];
 
 /** Destacados del home y de /lab/, con su portada. */
