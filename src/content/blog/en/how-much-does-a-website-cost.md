@@ -1,8 +1,8 @@
 ---
 key: website-cost
-title: "How Much Does a Website Cost in 2026? Real Prices"
-description: "Website prices in 2026: landing pages, web catalogs, QR menus and custom apps. What each includes, what you pay every year and how not to overpay."
-h1: How much does a website cost in 2026?
+title: "How Much Does a Website Cost in 2027? Real Prices"
+description: "Website prices in 2027: landing pages, web catalogs, QR menus and custom apps. What each includes, what you pay every year and how not to overpay."
+h1: How much does a website cost in 2027?
 published: 2026-11-02
 draft: false
 faqs:

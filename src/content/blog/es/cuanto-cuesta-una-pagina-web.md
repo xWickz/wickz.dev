@@ -1,8 +1,8 @@
 ---
 key: website-cost
-title: "¿Cuánto cuesta una página web en 2026? Precios reales"
-description: "Precios de una página web en 2026: landing page, catálogo web, menú QR y apps a medida. Qué incluye cada uno, qué se paga cada año y cómo no pagar de más."
-h1: ¿Cuánto cuesta una página web en 2026?
+title: "¿Cuánto cuesta una página web en 2027? Precios reales"
+description: "Precios de una página web en 2027: landing page, catálogo web, menú QR y apps a medida. Qué incluye cada uno, qué se paga cada año y cómo no pagar de más."
+h1: ¿Cuánto cuesta una página web en 2027?
 published: 2026-11-02
 draft: false
 faqs:

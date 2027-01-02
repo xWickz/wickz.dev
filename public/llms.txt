@@ -17,7 +17,7 @@ Contacto: hi@wickz.dev (responde normalmente en menos de 24 horas). Caso destaca
 - [Menú digital Don Chaker](https://wickz.dev/es/casos/menu-digital-don-chaker/): menú QR de un restaurante
 
 ## Blog
-- [¿Cuánto cuesta una página web en 2026?](https://wickz.dev/es/blog/cuanto-cuesta-una-pagina-web/): precios por tipo de sitio
+- [¿Cuánto cuesta una página web en 2027?](https://wickz.dev/es/blog/cuanto-cuesta-una-pagina-web/): precios por tipo de sitio
 - [¿Por qué mi página web no aparece en Google?](https://wickz.dev/es/blog/por-que-mi-pagina-no-aparece-en-google/): causas comunes y cómo arreglarlas
 - [¿Tu página web es segura? 5 cosas que revisar](https://wickz.dev/es/blog/tu-pagina-web-es-segura/): revisiones básicas de seguridad
 - [Checklist de auditoría web](https://wickz.dev/es/blog/checklist-auditoria-web/): 10 revisiones gratis en 30 minutos
